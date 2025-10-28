@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 03</title>
+
+    <style>
+        .error {
+            color: red;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Task:
+    Fix this script.
+    Add click handler for reset button. Set input values to 0.
+    Add validation before any operation. If input empty:
+    - Show red border
+    - Show error message below input
+    Use #input1Error for input1, #input2Error for input2. -->
+
+    Operand 1: <input id="input1" type="text"> <br />
+    <span id="input1Error" class="error">Enter value</span> <br />
+
+    Operand 2: <input id="input2" type="text"> <br />
+    <span id="input2Error" class="error">Enter value</span> <br />
+
+    <button id="add-btn">+</button>
+    <button id="rem-btn">-</button>
+    <button id="mul-btn">*</button>
+    <button id="div-btn">/</button>
+    <button id="reset-btn">reset</button>
+
+    <script>
+        let input1 = document.querySelector("#input1");
+        let input2 = document.querySelector("#input2");
+
+        let addBtn = document.querySelector("#add-btn");
+        let remBtn = document.querySelector("#rem-btn");
+        let mulBtn = document.querySelector("#mul-btn");
+        let divBtn = document.querySelector("#div-btn");
+        let resetBtn = document.querySelector("#reset-btn");
+
+        function clearErrors() {
+            input1.style.border = "";
+            input2.style.border = "";
+            document.querySelector("#input1Error").style.display = "none";
+            document.querySelector("#input2Error").style.display = "none";
+        }
+
+        function validateInputs() {
+            clearErrors();
+            let valid = true;
+
+            if (input1.value.trim() === "") {
+                input1.style.border = "2px solid red";
+                document.querySelector("#input1Error").style.display = "inline";
+                valid = false;
+            }
+            if (input2.value.trim() === "") {
+                input2.style.border = "2px solid red";
+                document.querySelector("#input2Error").style.display = "inline";
+                valid = false;
+            }
+            return valid;
+        }
+
+        addBtn.addEventListener("click", function () {
+            if (!validateInputs()) return;
+            alert(Number(input1.value) + Number(input2.value));
+        });
+
+        remBtn.addEventListener("click", function () {
+            if (!validateInputs()) return;
+            alert(Number(input1.value) - Number(input2.value));
+        });
+
+        mulBtn.addEventListener("click", function () {
+            if (!validateInputs()) return;
+            alert(Number(input1.value) * Number(input2.value));
+        });
+
+        divBtn.addEventListener("click", function () {
+            if (!validateInputs()) return;
+            const num2 = Number(input2.value);
+            if (num2 === 0) {
+                alert("Division by zero!");
+                return;
+            }
+            alert(Number(input1.value) / num2);
+        });
+
+        resetBtn.addEventListener("click", function () {
+            input1.value = "0";
+            input2.value = "0";
+            clearErrors();
+        });
+    </script>
+</body>
+
+</html>

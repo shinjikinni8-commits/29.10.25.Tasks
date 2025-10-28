@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 02</title>
+</head>
+
+<body>
+    <script>
+        /*
+        Задание:
+        Напишите сценарий, который вычисляет объем цилиндра по параметрам, которые вводит пользователь.
+        Для расчета используйте формулу - V=π * r в квадрате * h
+        Разместите на странице два поля ввода - первое для радиуса цилиндра, второе для высоты цилиндра.
+        Объем цилиндра выведите в тело страницы.
+        */
+    </script>
+
+    <h3>Cylinder Volume Calculator</h3>
+
+    <label>Radius (r): <input type="number" id="radius" step="any" placeholder="e.g., 5"></label><br><br>
+
+    <label>Height (h): <input type="number" id="height" step="any" placeholder="e.g., 10"></label><br><br>
+
+    <button id="calcBtn">Calculate Volume</button>
+
+    <p>Volume: <strong id="result">-</strong></p>
+
+    <script>
+        const radiusInput = document.getElementById("radius");
+        const heightInput = document.getElementById("height");
+        const calcBtn = document.getElementById("calcBtn");
+        const resultEl = document.getElementById("result");
+
+        calcBtn.addEventListener("click", function () {
+            const r = parseFloat(radiusInput.value);
+            const h = parseFloat(heightInput.value);
+
+            if (isNaN(r) || isNaN(h) || r <= 0 || h <= 0) {
+                resultEl.textContent = "Error: enter positive numbers";
+                resultEl.style.color = "red";
+                return;
+            }
+
+            const volume = Math.PI * r * r * h;
+            resultEl.textContent = volume.toFixed(2);
+            resultEl.style.color = "black";
+        });
+    </script>
+</body>
+
+</html>
